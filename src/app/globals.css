@@ -1,49 +1,290 @@
+/* ============ 7 Sounds brand: ported from the original index.html ============ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #080706;
+  --bg2: #0f0d0a;
+  --panel: #15120d;
+  --line: rgba(255, 214, 102, 0.14);
+  --gold: #ffc93c;
+  --gold2: #fff07a;
+  --gold3: #f2a91c;
+  --ink: #f6efe0;
+  --mute: #a99f8b;
+  --ember: #ff6a3d;
+  --g: linear-gradient(100deg, #f2a91c 0%, #ffd24a 30%, #fff27a 50%, #ffd24a 70%, #f2a91c 100%);
+  --trail: #ffc93c;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
-
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 a {
   color: inherit;
   text-decoration: none;
 }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
 
-@media (prefers-color-scheme: dark) {
+/* ---------- type & layout utilities ---------- */
+.wrap {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+.gold {
+  background: var(--g);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+}
+.title {
+  font-family: var(--serif), Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 1.02;
+  margin: 0.9rem 0 1.1rem;
+  letter-spacing: -0.01em;
+}
+.lead {
+  color: var(--mute);
+  max-width: 560px;
+  font-size: 1.05rem;
+}
+.sec {
+  position: relative;
+  padding: clamp(80px, 12vw, 150px) 0;
+}
+.sec-alt {
+  background: var(--bg2);
+  border-block: 1px solid var(--line);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 1rem 1.7rem;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s, color 0.3s;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+.btn-gold {
+  background: var(--g);
+  background-size: 200% auto;
+  color: #1a1204;
+  box-shadow: 0 10px 40px -10px rgba(255, 201, 60, 0.6);
+  animation: shine 5s linear infinite;
+}
+.btn-gold:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 50px -10px rgba(255, 201, 60, 0.8);
+}
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(6px);
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.btn-dark {
+  background: #1a1204;
+  color: var(--gold);
+}
+.btn:disabled {
+  opacity: 0.6;
+  transform: none;
+  cursor: progress;
+}
+
+/* chips (pill toggles) */
+.chip {
+  min-height: 40px;
+  padding: 0.5rem 1.05rem;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: all 0.25s;
+}
+.chip:hover {
+  border-color: var(--gold);
+}
+.chip[aria-pressed="true"],
+.chip[aria-selected="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1a1204;
+}
+
+/* ---------- panels: the original console / booking shell look ---------- */
+.shell {
+  border: 1px solid rgba(255, 201, 60, 0.25);
+  border-radius: 26px;
+  background: linear-gradient(170deg, #18140d, #0c0a07);
+  box-shadow:
+    0 50px 120px -40px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- cursor, trail, progress ---------- */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 200;
+  opacity: 0;
+  transition: width 0.25s, height 0.25s, background 0.25s, opacity 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring.big {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 201, 60, 0.15);
+}
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 201;
+  opacity: 0;
+}
+.cursor-ring.on,
+.cursor-dot.on {
+  opacity: 1;
+}
+@media (hover: none) {
+  .cursor-ring,
+  .cursor-dot {
+    display: none;
+  }
+}
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--g);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 95;
+}
+.note-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 90;
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 300;
+  padding: 0.6rem 1rem;
+  background: var(--gold);
+  color: #000;
+  border-radius: 100px;
+  font-weight: 700;
+  transition: top 0.2s;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    color-scheme: dark;
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

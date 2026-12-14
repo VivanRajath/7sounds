@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 7 Sounds Projects
 
-## Getting Started
+Website for the 7 Sounds recording studio, music academy and music shop in Bengaluru. Built with Next.js.
 
-First, run the development server:
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Put it on Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. On vercel.com choose **Add New, Project** and import this GitHub repository.
+2. Leave the settings as detected (`vercel.json` sets the framework and the Mumbai region).
+3. Add the environment variables from `.env.example`.
+4. Deploy. Every push to `main` then deploys automatically.
 
-## Learn More
+## Where to edit things
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| What | File |
+| --- | --- |
+| Branches, phone numbers, hours, social links | `src/lib/config.ts` |
+| Teachers and instruments taught | `src/lib/academy-data.ts` |
+| Studio services and gear | `src/lib/studio-data.ts` |
+| Shop products and prices | `src/lib/shop-data.ts` |
+| Radio song list (new uploads are added automatically) | `src/lib/songs.ts` |
+| Photos, and where the stock ones came from | `public/images/`, `IMAGES.md` |

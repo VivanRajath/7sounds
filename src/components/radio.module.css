@@ -1,0 +1,259 @@
+/* ============ 7 Sounds radio, bottom right on every page ============ */
+.power,
+.radio {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 72;
+}
+/* the shop's "Your list" button sits underneath */
+.raised {
+  bottom: 92px;
+}
+.power {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 52px;
+  padding: 0.5rem 1.25rem 0.5rem 1rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 201, 60, 0.55);
+  background: #14110b;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
+  transition: background 0.25s, color 0.25s;
+}
+.power:hover {
+  background: var(--gold);
+  color: #1a1204;
+}
+.power svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.radio {
+  width: 290px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 201, 60, 0.4);
+  background: #14110b;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  animation: rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 8px;
+}
+.lamp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a3d20;
+}
+.lampOn {
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+.name {
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.off {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0 0.7rem;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: border-color 0.2s, color 0.2s;
+}
+.off:hover {
+  border-color: var(--ember);
+  color: var(--ember);
+}
+.off svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+/* 200px is the smallest height YouTube allows */
+.video {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 0;
+  border-radius: 8px;
+  background: #000;
+}
+.bar {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: rgba(255, 201, 60, 0.16);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: 0 50%;
+}
+.info {
+  margin: 0.6rem 2px 0.5rem;
+}
+.info b,
+.info span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.info b {
+  font-family: var(--serif), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.info span {
+  color: var(--mute);
+  font-size: 0.78rem;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.controls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  transition: border-color 0.2s;
+}
+.controls button:hover {
+  border-color: var(--gold);
+}
+.controls svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.controls .play {
+  background: var(--gold);
+  color: #1a1204;
+}
+.controls a {
+  margin-left: auto;
+  padding: 0.7rem 0.2rem;
+  color: var(--mute);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.controls a:hover {
+  color: var(--gold);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (max-width: 560px) {
+  .power,
+  .radio {
+    right: 14px;
+    bottom: 14px;
+  }
+  .raised {
+    bottom: 80px;
+  }
+  .radio {
+    width: 226px;
+  }
+  .power {
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+  }
+  .power span,
+  .controls a {
+    display: none;
+  }
+  .controls {
+    justify-content: center;
+  }
+}
+
+/* phones: sit beside the shop's "Your list" button, not above it */
+@media (max-width: 560px), (max-height: 500px) {
+  .power.raised {
+    right: 164px;
+    bottom: 16px;
+  }
+}
+/* phones held sideways: video on the left, controls on the right */
+@media (max-height: 500px) {
+  .radio {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 12px;
+    width: min(440px, calc(100vw - 28px));
+    right: 14px;
+    bottom: 14px;
+  }
+  .radio.raised {
+    right: 164px;
+    bottom: 14px;
+    width: min(440px, calc(100vw - 178px));
+  }
+  .video {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .top,
+  .bar,
+  .info,
+  .controls {
+    grid-column: 2;
+  }
+  .bar {
+    margin-top: 0;
+  }
+  .controls a {
+    display: none;
+  }
+}
+
+.off svg {
+  flex: none;
+}
+.name {
+  white-space: nowrap;
+}
+@media (max-height: 500px) and (max-width: 640px) {
+  .raised .lamp {
+    display: none;
+  }
+}
