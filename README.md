@@ -11,12 +11,20 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Put it on Vercel
+## Put it live on Cloudflare
 
-1. On vercel.com choose **Add New, Project** and import this GitHub repository.
-2. Leave the settings as detected (`vercel.json` sets the framework and the Mumbai region).
-3. Add the environment variables from `.env.example`.
-4. Deploy. Every push to `main` then deploys automatically.
+The site runs on Cloudflare Workers (through the OpenNext adapter) and deploys from GitHub.
+
+1. In the Cloudflare dashboard open **Workers & Pages, Create, Import a repository** and pick this repository.
+2. Use these settings:
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+   - Root directory: leave empty
+3. Add the variables from `.env.example`. `NEXT_PUBLIC_*` go under **Build variables**; `ENQUIRY_WEBHOOK_URL` goes under **Variables and Secrets** as a secret.
+4. Deploy. Every push to `main` deploys again automatically.
+5. Custom domain: once the domain is on Cloudflare, open the worker, **Settings, Domains & Routes, Add, Custom domain**.
+
+Try the Cloudflare build on your own computer with `npm run preview`.
 
 ## Where to edit things
 

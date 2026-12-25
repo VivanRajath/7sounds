@@ -1,0 +1,3 @@
+# Copy to .dev.vars to try the Cloudflare build on your computer (npm run preview).
+NEXTJS_ENV=development
+ENQUIRY_WEBHOOK_URL=

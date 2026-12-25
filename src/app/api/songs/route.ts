@@ -4,7 +4,8 @@ import { SONGS, type Song } from "@/lib/songs";
 
 const FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${SITE.youtubeChannelId}`;
 /* Uploads that are not full songs. Shorts are skipped by their /shorts/ link. */
-const NOT_A_SONG = /\b(promo|teaser|trailer|poster|coming soon|making of|behind the scenes|announcement)\b/i;
+const NOT_A_SONG =
+  /\b(promo|teaser|trailer|poster|coming soon|making of|behind the scenes|announcement|welcome|recording studio|jam room|music academy|admissions?|classes)\b/i;
 
 const decode = (s: string) =>
   s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");

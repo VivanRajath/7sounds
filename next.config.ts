@@ -40,3 +40,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// lets `npm run dev` use Cloudflare features too
+import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());

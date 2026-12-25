@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "7sounds",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // the worker calling itself, used by the adapter; must match "name"
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "7sounds"
+    }
+  ],
+  // resizes photos for each screen size (Cloudflare Images, free allowance)
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // No personal data is stored. ENQUIRY_WEBHOOK_URL is added as a secret in the dashboard.
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": ""
+  }
+}

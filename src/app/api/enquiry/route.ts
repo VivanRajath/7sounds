@@ -49,7 +49,8 @@ export async function POST(req: NextRequest) {
     return json({ ok: false, error: "Send the form as JSON." }, 415);
   }
 
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
+  // Cloudflare sets cf-connecting-ip itself, so visitors cannot fake it
+  const ip = req.headers.get("cf-connecting-ip") || (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
   if (rateLimited(ip)) {
     return json({ ok: false, error: "Too many enquiries from this connection. Try again in a few minutes." }, 429);
   }
