@@ -21,9 +21,5 @@
   },
   "observability": {
     "enabled": true
-  },
-  // No personal data is stored. ENQUIRY_WEBHOOK_URL is added as a secret in the dashboard.
-  "vars": {
-    "NEXT_PUBLIC_SITE_URL": ""
   }
 }

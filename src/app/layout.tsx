@@ -6,7 +6,7 @@ import Radio from "@/components/Radio";
 import { brandSans, brandSerif } from "@/lib/fonts/brand";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://7sounds.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
