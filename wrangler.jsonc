@@ -19,6 +19,11 @@
   "images": {
     "binding": "IMAGES"
   },
+  // 7sounds.in and www.7sounds.in serve the site; Cloudflare issues the HTTPS certificates
+  "routes": [
+    { "pattern": "7sounds.in", "custom_domain": true },
+    { "pattern": "www.7sounds.in", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   }

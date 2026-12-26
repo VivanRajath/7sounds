@@ -7,7 +7,17 @@ import { NextResponse, type NextRequest } from "next/server";
  * The only outside content allowed is the YouTube player frame used by the radio.
  * scripts stay strict (nonce + strict-dynamic, no unsafe-inline).
  */
+const HOME = "7sounds.in";
+
 export function proxy(request: NextRequest) {
+  // one address for everyone: https://7sounds.in (www and plain http are sent there)
+  const host = (request.headers.get("host") ?? "").toLowerCase();
+  const scheme = request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", "");
+  if (host === `www.${HOME}` || (host === HOME && scheme === "http")) {
+    const url = new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${HOME}`);
+    return NextResponse.redirect(url, 301);
+  }
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
 
